@@ -107,3 +107,35 @@ test('phone layout is a read-only summary without horizontal page overflow', asy
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+test('input provenance popover overlays outside the input rail without clipping', async ({
+  page,
+}) => {
+  const trigger = page.getByRole('button', { name: 'Fonte di Potenza netta per unità' }).first();
+  await trigger.click();
+  const popover = page.getByRole('dialog', { name: /Provenienza del dato/ }).first();
+  await expect(popover).toBeVisible();
+
+  const aside = page.locator('aside').first();
+  const asideBox = await aside.boundingBox();
+  const popoverBox = await popover.boundingBox();
+  expect(asideBox).not.toBeNull();
+  expect(popoverBox).not.toBeNull();
+  if (!asideBox || !popoverBox) return;
+
+  // The popover must extend beyond the rail so that its full 300px width is usable.
+  expect(popoverBox.x + popoverBox.width).toBeGreaterThan(asideBox.x + asideBox.width + 20);
+
+  // Verify that the point outside the rail actually hit-tests inside the popover,
+  // which catches clipping and stacking-context problems that boundingBox alone misses.
+  const hit = await page.evaluate(
+    ({ x, y }) => {
+      const node = document.elementFromPoint(x, y);
+      return Boolean(node?.closest('[role="dialog"]'));
+    },
+    {
+      x: asideBox.x + asideBox.width + 10,
+      y: popoverBox.y + Math.min(24, popoverBox.height / 2),
+    },
+  );
+  expect(hit).toBe(true);
+});

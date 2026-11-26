@@ -11,7 +11,7 @@ release data 2026.11.1.
 | Ruff | clean |
 | mypy `engine api` | clean |
 | Vitest + Testing Library + jest-axe | 21 passed in 4 files |
-| Playwright flows | 5 passed (banner, financing recompute, locale, exports, tabs, phone) |
+| Playwright flows | 6 passed (banner, financing recompute, locale, exports, tabs, phone, popover overlay) |
 | Production `npm audit --omit=dev` | 0 vulnerabilities |
 | Back-test reproduction | 9 projects, 66.7% inside P10–P90, published unedited |
 

@@ -132,7 +132,7 @@ export function InputRail() {
   };
 
   return (
-    <div className="hairline-card overflow-hidden">
+    <div className="hairline-card">
       <div className="flex items-start justify-between gap-2 border-b border-line px-3 py-3">
         <div>
           <h2 className="text-base font-semibold text-ink">{t('rail.title')}</h2>
