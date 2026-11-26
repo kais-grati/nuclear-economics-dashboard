@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      NUCLEAR_DATA_DIR: /app/data
+      NUCLEAR_BACKTEST_FILE: /app/backtest/results.json
+      CORS_ORIGINS: http://localhost:8000
+    restart: unless-stopped

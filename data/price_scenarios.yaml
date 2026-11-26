@@ -1,0 +1,144 @@
+# Price scenarios for the Italian screening dashboard, version 2026.11.1.
+# Prices are wholesale baseload-equivalent market prices in constant 2026 EUR/MWh.
+# The 2026 anchor reflects the GME PUN Index average of EUR 115.94/MWh in 2025 and
+# the much higher 2026 outturn (about EUR 154/MWh for January-October 2026,
+# Politecnico di Milano Energy & Strategy). Long-run points are analyst
+# scenarios, not forecasts; they are tagged in the accompanying Parameters.
+data_version: "2026.11.1"
+released: 2026-11-26
+
+price_scenarios:
+  - id: low
+    name:
+      en: "Low price / high-renewable scenario"
+      it: "Scenario prezzi bassi / alte rinnovabili"
+    description:
+      en: "Fast renewable build-out (PNIEC/DE-IT-like), low gas and CO2 prices, and strong solar cannibalisation. Wholesale prices fall to EUR 55/MWh by 2050 in constant 2026 EUR, close to the marginal cost of a high-renewable system. Nuclear runs mostly baseload, so capture falls to 0.82 and capacity value is modest. This is the adverse revenue case, not a central forecast."
+      it: "Forte crescita delle rinnovabili (simile a PNIEC/DE-IT), prezzi bassi di gas e CO2 e forte cannibalizzazione del solare. I prezzi all'ingrosso scendono a 55 EUR/MWh al 2050 in EUR 2026 costanti, vicini al costo marginale di un sistema ad alte rinnovabili. Il nucleare funziona soprattutto in baseload, quindi il capture scende a 0,82 e il valore di capacità è modesto. È il caso di ricavi avverso, non una previsione centrale."
+    prices:
+      - {year: 2026, price_eur_mwh: 150}
+      - {year: 2030, price_eur_mwh: 90}
+      - {year: 2035, price_eur_mwh: 70}
+      - {year: 2040, price_eur_mwh: 60}
+      - {year: 2050, price_eur_mwh: 55}
+      - {year: 2060, price_eur_mwh: 55}
+    capture_rate:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a high-renewable Italian system, informed by Terna/Snam scenario work and ENTSO-E market data"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "0.82 baseload capture. In a system with very high solar and wind, nuclear output is concentrated in low-price hours."
+      distribution: fixed
+      value: 0.82
+    capacity_value_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: modest adequacy value in a low-price, high-renewable system"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "EUR 25/kW-yr. Not a capacity-market clearing price."
+      distribution: fixed
+      value: 25
+    carbon_price_eur_t:
+      unit: "EUR_2026/tCO2"
+      tag: A
+      status: sourced
+      source: "Analyst scenario assumption: weak EU ETS prices as renewables and storage displace fossil generation"
+      source_date: 2026-11-26
+      url: "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en"
+      notes: "EUR 40/tCO2 in constant 2026 EUR."
+      distribution: fixed
+      value: 40
+
+  - id: central
+    name:
+      en: "Central / PNIEC-policy scenario"
+      it: "Scenario centrale / policy PNIEC"
+    description:
+      en: "The PNIEC 2030 trajectory is broadly delivered, gas prices normalise after the 2026 energy shock, and EU ETS prices remain in the EUR 70-90/t range. Wholesale prices ease from the 2026 spike to EUR 95/MWh in 2035 and EUR 85/MWh by 2050 in constant 2026 EUR. Nuclear capture is 0.90 and capacity value EUR 50/kW-yr. This is the reference case for the dashboard."
+      it: "La traiettoria PNIEC 2030 viene sostanzialmente realizzata, i prezzi del gas si normalizzano dopo lo shock energetico del 2026 e i prezzi ETS restano nell'intervallo 70-90 EUR/t. I prezzi all'ingrosso scendono dal picco 2026 a 95 EUR/MWh nel 2035 e 85 EUR/MWh al 2050 in EUR 2026 costanti. Il capture nucleare è 0,90 e il valore di capacità 50 EUR/kW-anno. È il caso di riferimento della dashboard."
+    prices:
+      - {year: 2026, price_eur_mwh: 150}
+      - {year: 2030, price_eur_mwh: 110}
+      - {year: 2035, price_eur_mwh: 95}
+      - {year: 2040, price_eur_mwh: 90}
+      - {year: 2050, price_eur_mwh: 85}
+      - {year: 2060, price_eur_mwh: 85}
+    capture_rate:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a PNIEC-policy system with a large nuclear share"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "0.90 baseload capture; nuclear output is more aligned with demand than in the low scenario."
+      distribution: fixed
+      value: 0.90
+    capacity_value_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: adequacy value of firm low-carbon capacity in the PNIEC-policy system"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "EUR 50/kW-yr. Not a capacity-market clearing price."
+      distribution: fixed
+      value: 50
+    carbon_price_eur_t:
+      unit: "EUR_2026/tCO2"
+      tag: A
+      status: sourced
+      source: "Analyst scenario assumption anchored on EU ETS prices around EUR 70-85/t in 2025-26"
+      source_date: 2026-11-26
+      url: "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en"
+      notes: "EUR 85/tCO2 in constant 2026 EUR."
+      distribution: fixed
+      value: 85
+
+  - id: high
+    name:
+      en: "High price / slow-transition scenario"
+      it: "Scenario prezzi alti / transizione lenta"
+    description:
+      en: "Slower renewable build-out, higher gas and CO2 prices, and tighter firm-capacity margins. Wholesale prices stay near EUR 115-125/MWh through the 2030s and 2040s in constant 2026 EUR. Nuclear captures 0.95 of the market price and capacity value rises to EUR 75/kW-yr. This is the favourable revenue case, not a forecast."
+      it: "Crescita più lenta delle rinnovabili, prezzi più alti di gas e CO2 e margini più stretti sulla capacità ferma. I prezzi all'ingrosso restano vicini a 115-125 EUR/MWh negli anni 2030 e 2040 in EUR 2026 costanti. Il nucleare cattura lo 0,95 del prezzo di mercato e il valore di capacità sale a 75 EUR/kW-anno. È il caso di ricavi favorevole, non una previsione."
+    prices:
+      - {year: 2026, price_eur_mwh: 150}
+      - {year: 2030, price_eur_mwh: 135}
+      - {year: 2035, price_eur_mwh: 125}
+      - {year: 2040, price_eur_mwh: 120}
+      - {year: 2050, price_eur_mwh: 115}
+      - {year: 2060, price_eur_mwh: 115}
+    capture_rate:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a slow-transition system with scarce firm low-carbon capacity"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "0.95 baseload capture."
+      distribution: fixed
+      value: 0.95
+    capacity_value_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: high adequacy value when firm capacity is scarce"
+      source_date: 2026-11-26
+      url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+      notes: "EUR 75/kW-yr. Not a capacity-market clearing price."
+      distribution: fixed
+      value: 75
+    carbon_price_eur_t:
+      unit: "EUR_2026/tCO2"
+      tag: A
+      status: sourced
+      source: "Analyst scenario assumption: tighter EU ETS and slower fossil phase-out"
+      source_date: 2026-11-26
+      url: "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en"
+      notes: "EUR 130/tCO2 in constant 2026 EUR."
+      distribution: fixed
+      value: 130

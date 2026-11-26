@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-11-26T21:49:17.965890+00:00",
+  "data_version": "2026.11.1",
+  "methodology": {
+    "en": "Leave-one-out lognormal fit by reference class. Each project is scored against parameters refitted without it. Class C, total-with-IDC and under-construction observations are excluded from the fits but remain visible elsewhere in the data.",
+    "it": "Stima lognormale leave-one-out per classe di riferimento. Ogni progetto è valutato rispetto a parametri rifittati senza di esso. Le osservazioni di classe C, quelle total-with-IDC e i progetti in costruzione sono esclusi dalle stime."
+  },
+  "class_summary": [
+    {
+      "key": "large_lwr",
+      "label": {
+        "en": "Large light-water reactors",
+        "it": "Reattori ad acqua leggera di grande taglia"
+      },
+      "n_projects": 9,
+      "cost_median_eur_kw": 4524.507854120875,
+      "cost_sigma_log": 0.6242544323726955,
+      "duration_median_years": 12.624337722196225,
+      "duration_sigma_log": 0.27956610047277364,
+      "small_sample": false
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "vogtle-3-4",
+      "name": "Vogtle Units 3 and 4",
+      "country": "United States",
+      "reactor_type": "AP1000",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 11616.2,
+      "predicted_cost_p50": 4021.4692723331113,
+      "cost_percentile": 0.9731159581361377,
+      "actual_duration_years": 10.385,
+      "predicted_duration_p50": 12.936263912796885,
+      "duration_percentile": 0.2231494831896984,
+      "in_tail": true
+    },
+    {
+      "project_id": "flamanville-3",
+      "name": "Flamanville 3",
+      "country": "France",
+      "reactor_type": "EPR",
+      "quality_flag": "A",
+      "actual_cost_eur_kw": 10083.6,
+      "predicted_cost_p50": 4093.226843225238,
+      "cost_percentile": 0.9383822561874725,
+      "actual_duration_years": 17.051,
+      "predicted_duration_p50": 12.15880652401826,
+      "duration_percentile": 0.8918452027883073,
+      "in_tail": true
+    },
+    {
+      "project_id": "mochovce-3-4",
+      "name": "Mochovce Units 3 and 4",
+      "country": "Slovakia",
+      "reactor_type": "VVER-440/V-213",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 5308.4,
+      "predicted_cost_p50": 4435.037636554705,
+      "cost_percentile": 0.6066515792970867,
+      "actual_duration_years": 17.372,
+      "predicted_duration_p50": 12.130493014034128,
+      "duration_percentile": 0.9081973159414833,
+      "in_tail": true
+    },
+    {
+      "project_id": "olkiluoto-3",
+      "name": "Olkiluoto 3",
+      "country": "Finland",
+      "reactor_type": "EPR",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 5209.9,
+      "predicted_cost_p50": 4445.43322747694,
+      "cost_percentile": 0.5943065850116529,
+      "actual_duration_years": 17.717,
+      "predicted_duration_p50": 12.100711491538329,
+      "duration_percentile": 0.9239588946045967,
+      "in_tail": true
+    },
+    {
+      "project_id": "watts-bar-2",
+      "name": "Watts Bar 2",
+      "country": "United States",
+      "reactor_type": "PWR (Westinghouse 4-loop)",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 4820.0,
+      "predicted_cost_p50": 4488.868519670608,
+      "cost_percentile": 0.5424971017278041,
+      "actual_duration_years": 9.799,
+      "predicted_duration_p50": 13.030526384342052,
+      "duration_percentile": 0.15529381628456618,
+      "in_tail": false
+    },
+    {
+      "project_id": "barakah-1-4",
+      "name": "Barakah Units 1-4",
+      "country": "United Arab Emirates",
+      "reactor_type": "APR1400",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 4475.3,
+      "predicted_cost_p50": 4530.696757898298,
+      "cost_percentile": 0.49264597223189727,
+      "actual_duration_years": 8.715,
+      "predicted_duration_p50": 13.22288606065916,
+      "duration_percentile": 0.053958904359447,
+      "in_tail": false
+    },
+    {
+      "project_id": "shin-kori-3-4",
+      "name": "Shin-Kori (Saeul) Units 3 and 4",
+      "country": "South Korea",
+      "reactor_type": "APR1400",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 2610.3,
+      "predicted_cost_p50": 4846.536209904576,
+      "cost_percentile": 0.16294687062599078,
+      "actual_duration_years": 10.867,
+      "predicted_duration_p50": 12.863109635651817,
+      "duration_percentile": 0.28230751998157166,
+      "in_tail": false
+    },
+    {
+      "project_id": "shin-hanul-1-2",
+      "name": "Shin-Hanul Units 1 and 2",
+      "country": "South Korea",
+      "reactor_type": "APR1400",
+      "quality_flag": "B",
+      "actual_cost_eur_kw": 2390.9,
+      "predicted_cost_p50": 4900.017016762223,
+      "cost_percentile": 0.12219539925656159,
+      "actual_duration_years": 10.735,
+      "predicted_duration_p50": 12.882775050987844,
+      "duration_percentile": 0.265919408606169,
+      "in_tail": false
+    },
+    {
+      "project_id": "kudankulam-1-2",
+      "name": "Kudankulam Units 1 and 2",
+      "country": "India",
+      "reactor_type": "VVER-1000/V-412",
+      "quality_flag": "A",
+      "actual_cost_eur_kw": 1822.0,
+      "predicted_cost_p50": 5069.314295784423,
+      "cost_percentile": 0.03356730041698776,
+      "actual_duration_years": 15.001,
+      "predicted_duration_p50": 12.355054152342365,
+      "duration_percentile": 0.7477406588491843,
+      "in_tail": false
+    }
+  ],
+  "targets": {
+    "share_inside_p10_p90": 0.6666666666666666,
+    "target": 0.8,
+    "tail_expectations_met": false,
+    "narrative": {
+      "en": "67% of scored actuals fall between P10 and P90 across cost and duration. The target is about 80%. Named upper-tail expectations: not fully met — publish this result as-is.",
+      "it": "67% dei valori osservati rientra tra P10 e P90 su costo e durata. L'obiettivo è circa l'80%. Aspettative di coda superiore: non pienamente soddisfatte — pubblicare il risultato così com'è."
+    }
+  }
+}

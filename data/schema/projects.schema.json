@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "projects.csv row",
+  "description": "One completed, commissioning or under-construction nuclear project. CSV rows parsed to native types. Numeric costs are in billions of the stated currency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "name",
+    "country",
+    "reactor_type",
+    "vendor",
+    "net_MWe",
+    "first_unit_in_country",
+    "country_prior_units_last_20y",
+    "construction_start",
+    "grid_connection",
+    "commercial_operation",
+    "announced_cost",
+    "announced_cost_year",
+    "actual_cost",
+    "cost_currency",
+    "cost_basis",
+    "price_year",
+    "normalized_cost_2026EUR_per_kW",
+    "announced_duration_years",
+    "actual_duration_years",
+    "source_url",
+    "source_date",
+    "quality_flag",
+    "notes",
+    "status",
+    "fit_eligible",
+    "duration_fit_eligible",
+    "idc_treatment",
+    "reported_idc_local_bn",
+    "duration_end_date",
+    "cost_unit",
+    "cost_overrun_ratio",
+    "duration_overrun_ratio",
+    "normalized_cost_2026EUR_per_kW_pre_idc",
+    "idc_duration_years",
+    "reference_subgroup",
+    "fx_local_per_eur",
+    "hicp_index_used",
+    "idc_factor"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reactor_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "net_MWe": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "first_unit_in_country": {
+      "type": "boolean"
+    },
+    "country_prior_units_last_20y": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "construction_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "grid_connection": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "commercial_operation": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "announced_cost": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "announced_cost_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1950,
+      "maximum": 2030
+    },
+    "actual_cost": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cost_currency": {
+      "type": "string",
+      "enum": [
+        "EUR",
+        "USD",
+        "GBP",
+        "KRW",
+        "CNY",
+        "INR",
+        "RUB"
+      ]
+    },
+    "cost_basis": {
+      "type": "string",
+      "enum": [
+        "overnight",
+        "overnight_excl_idc",
+        "total_incl_idc",
+        "total_incl_idc_and_fuel",
+        "epc_turnkey"
+      ]
+    },
+    "price_year": {
+      "type": "integer",
+      "minimum": 1950,
+      "maximum": 2030
+    },
+    "normalized_cost_2026EUR_per_kW": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "announced_duration_years": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "actual_duration_years": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "quality_flag": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "commissioning",
+        "under_construction"
+      ]
+    },
+    "fit_eligible": {
+      "type": "boolean"
+    },
+    "duration_fit_eligible": {
+      "type": "boolean"
+    },
+    "idc_treatment": {
+      "type": "string",
+      "enum": [
+        "none",
+        "reported",
+        "modelled"
+      ]
+    },
+    "reported_idc_local_bn": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "duration_end_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "cost_unit": {
+      "type": "string",
+      "const": "billion local currency"
+    },
+    "cost_overrun_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "duration_overrun_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "normalized_cost_2026EUR_per_kW_pre_idc": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "idc_duration_years": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+    },
+    "reference_subgroup": {
+      "type": "string",
+      "enum": [
+        "western_oecd",
+        "export_build",
+        "russia_state",
+        "china_state",
+        "russia_export"
+      ]
+    },
+    "fx_local_per_eur": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "hicp_index_used": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "idc_factor": {
+      "type": "number",
+      "minimum": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "quality_flag": {
+            "const": "C"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fit_eligible": {
+            "const": false
+          },
+          "duration_fit_eligible": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "under_construction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fit_eligible": {
+            "const": false
+          },
+          "duration_fit_eligible": {
+            "const": false
+          },
+          "actual_duration_years": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

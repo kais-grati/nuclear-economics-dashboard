@@ -1,0 +1,762 @@
+{
+  "$defs": {
+    "AlternativeAssumptions": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "lcoe_eur_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "firming_adder_eur_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "emission_factor_t_per_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "nuclear_emission_factor_t_per_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "note": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "label",
+        "lcoe_eur_mwh",
+        "firming_adder_eur_mwh",
+        "emission_factor_t_per_mwh",
+        "nuclear_emission_factor_t_per_mwh",
+        "note"
+      ],
+      "title": "AlternativeAssumptions",
+      "type": "object"
+    },
+    "DataStatus": {
+      "enum": [
+        "sourced",
+        "placeholder"
+      ],
+      "title": "DataStatus",
+      "type": "string"
+    },
+    "FinancingPreset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "debt_share": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "cost_debt": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "cost_equity": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "tax_rate": {
+          "$ref": "#/$defs/Parameter"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "debt_share",
+        "cost_debt",
+        "cost_equity",
+        "tax_rate"
+      ],
+      "title": "FinancingPreset",
+      "type": "object"
+    },
+    "LocalizedText": {
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "title": "En",
+          "type": "string"
+        },
+        "it": {
+          "title": "It",
+          "type": "string"
+        }
+      },
+      "required": [
+        "en",
+        "it"
+      ],
+      "title": "LocalizedText",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "description": "One input with value, unit and full provenance.\n\nA parameter is either fixed (``value``) or uncertain (``distribution`` plus the\nparameters of that distribution). The distribution is used only by the Monte Carlo\nlayer; deterministic calculations use the median of the distribution.",
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "tag": {
+          "$ref": "#/$defs/Tag"
+        },
+        "status": {
+          "$ref": "#/$defs/DataStatus",
+          "default": "sourced"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_date": {
+          "format": "date",
+          "title": "Source Date",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sample_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size"
+        },
+        "distribution": {
+          "anyOf": [
+            {
+              "enum": [
+                "fixed",
+                "lognormal",
+                "normal",
+                "triangular",
+                "beta"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distribution"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median"
+        },
+        "sigma_log": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sigma Log"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "beta_alpha": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Alpha"
+        },
+        "beta_beta": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Beta"
+        },
+        "min_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Value"
+        },
+        "max_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Value"
+        }
+      },
+      "required": [
+        "unit",
+        "tag",
+        "source",
+        "source_date"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "PricePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "maximum": 2200,
+          "minimum": 2020,
+          "title": "Year",
+          "type": "integer"
+        },
+        "price_eur_mwh": {
+          "minimum": -500,
+          "title": "Price Eur Mwh",
+          "type": "number"
+        }
+      },
+      "required": [
+        "year",
+        "price_eur_mwh"
+      ],
+      "title": "PricePoint",
+      "type": "object"
+    },
+    "PriceScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "prices": {
+          "items": {
+            "$ref": "#/$defs/PricePoint"
+          },
+          "title": "Prices",
+          "type": "array"
+        },
+        "capture_rate": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "capacity_value_eur_kw_yr": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "carbon_price_eur_t": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Parameter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "prices",
+        "capture_rate",
+        "capacity_value_eur_kw_yr"
+      ],
+      "title": "PriceScenario",
+      "type": "object"
+    },
+    "ReferenceClass": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "sample_size": {
+          "minimum": 0,
+          "title": "Sample Size",
+          "type": "integer"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_date": {
+          "format": "date",
+          "title": "Source Date",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "sample_size",
+        "source",
+        "source_date"
+      ],
+      "title": "ReferenceClass",
+      "type": "object"
+    },
+    "SimulationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "rho_cost_build": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "rho_licensing_build": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "rho_cost_licensing": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "default_seed": {
+          "default": 42,
+          "title": "Default Seed",
+          "type": "integer"
+        },
+        "default_samples": {
+          "default": 10000,
+          "minimum": 100,
+          "title": "Default Samples",
+          "type": "integer"
+        },
+        "fast_samples": {
+          "default": 5000,
+          "minimum": 100,
+          "title": "Fast Samples",
+          "type": "integer"
+        },
+        "high_precision_samples": {
+          "default": 50000,
+          "minimum": 100,
+          "title": "High Precision Samples",
+          "type": "integer"
+        },
+        "default_target_price_eur_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "sobol_base_samples": {
+          "default": 128,
+          "minimum": 16,
+          "title": "Sobol Base Samples",
+          "type": "integer"
+        },
+        "confidence_threshold_a_share": {
+          "default": 0.5,
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Confidence Threshold A Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rho_cost_build",
+        "rho_licensing_build",
+        "rho_cost_licensing",
+        "default_target_price_eur_mwh"
+      ],
+      "title": "SimulationSettings",
+      "type": "object"
+    },
+    "SpendProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "default": "share of construction cost",
+          "title": "Unit",
+          "type": "string"
+        },
+        "fractions": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Fractions",
+          "type": "array"
+        },
+        "tag": {
+          "$ref": "#/$defs/Tag",
+          "default": "R"
+        },
+        "status": {
+          "$ref": "#/$defs/DataStatus",
+          "default": "sourced"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_date": {
+          "format": "date",
+          "title": "Source Date",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "fractions",
+        "source",
+        "source_date"
+      ],
+      "title": "SpendProfile",
+      "type": "object"
+    },
+    "Tag": {
+      "enum": [
+        "M",
+        "R",
+        "A"
+      ],
+      "title": "Tag",
+      "type": "string"
+    },
+    "TechnologyPreset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "short_name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "reference_class": {
+          "$ref": "#/$defs/ReferenceClass"
+        },
+        "capacity_mwe": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "units": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "lifetime_years": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "overnight_cost_eur_kw": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "build_time_years": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "licensing_time_years": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "development_cost_eur_kw": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "capacity_factor": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "ramp_years": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "ramp_start_fraction": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "fixed_om_eur_kw_yr": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "variable_om_eur_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "fuel_eur_mwh": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "decommissioning_eur_kw": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "spend_profile": {
+          "$ref": "#/$defs/SpendProfile"
+        },
+        "siting_cost_multiplier": {
+          "$ref": "#/$defs/Parameter"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/LocalizedText"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "short_name",
+        "description",
+        "reference_class",
+        "capacity_mwe",
+        "units",
+        "lifetime_years",
+        "overnight_cost_eur_kw",
+        "build_time_years",
+        "licensing_time_years",
+        "development_cost_eur_kw",
+        "capacity_factor",
+        "ramp_years",
+        "ramp_start_fraction",
+        "fixed_om_eur_kw_yr",
+        "variable_om_eur_mwh",
+        "fuel_eur_mwh",
+        "decommissioning_eur_kw",
+        "spend_profile",
+        "siting_cost_multiplier"
+      ],
+      "title": "TechnologyPreset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_version": {
+      "title": "Data Version",
+      "type": "string"
+    },
+    "price_year": {
+      "default": 2026,
+      "title": "Price Year",
+      "type": "integer"
+    },
+    "currency": {
+      "default": "EUR",
+      "title": "Currency",
+      "type": "string"
+    },
+    "released": {
+      "format": "date",
+      "title": "Released",
+      "type": "string"
+    },
+    "technologies": {
+      "items": {
+        "$ref": "#/$defs/TechnologyPreset"
+      },
+      "title": "Technologies",
+      "type": "array"
+    },
+    "financings": {
+      "items": {
+        "$ref": "#/$defs/FinancingPreset"
+      },
+      "title": "Financings",
+      "type": "array"
+    },
+    "simulation": {
+      "$ref": "#/$defs/SimulationSettings"
+    },
+    "alternative": {
+      "$ref": "#/$defs/AlternativeAssumptions"
+    }
+  },
+  "required": [
+    "data_version",
+    "released",
+    "technologies",
+    "financings",
+    "simulation",
+    "alternative"
+  ],
+  "title": "parameters.yaml",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "DataBundle inputs excluding price_scenarios, which live in price_scenarios.yaml. Generated from engine.models.DataBundle."
+}

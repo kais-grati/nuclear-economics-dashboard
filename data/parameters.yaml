@@ -1,0 +1,847 @@
+# DataBundle parameter file for the Italian nuclear feasibility screen.
+# Version 2026.11.1, released 2026-11-26. Money is constant 2026 EUR.
+# Every Parameter carries unit, tag (M measured / R reference / A assumed),
+# status (all "sourced"; no development placeholders remain), source, source_date
+# and a URL where a public one exists. See data/SOURCES.md for the registry.
+data_version: "2026.11.1"
+price_year: 2026
+currency: "EUR"
+released: 2026-11-26
+
+technologies:
+  - id: large_lwr
+    name:
+      en: "Large light-water reactor (EPR / AP1000 / APR1400 class)"
+      it: "Reattore ad acqua leggera di grande taglia (classe EPR / AP1000 / APR1400)"
+    short_name:
+      en: "Large LWR"
+      it: "LWR grande"
+    description:
+      en: "Single 1,650 MWe EPR-class unit. The cost and schedule distributions are fitted to ten completed large LWR projects worldwide; the western-OECD subgroup is reported separately because Italy would be a first-of-a-kind western programme."
+      it: "Singola unità da 1.650 MWe classe EPR. Le distribuzioni di costo e durata sono stimate su nove progetti LWR di grande taglia moderni completati nel mondo; il sottoinsieme occidentale è riportato separatamente perché l'Italia sarebbe un programma first-of-a-kind occidentale."
+    reference_class:
+      key: large_lwr_completed
+      name:
+        en: "Completed large LWR projects (global pooled)"
+        it: "Progetti LWR di grande taglia completati (pool globale)"
+      sample_size: 9
+      source: "Own reference-class fit of data/projects.csv (2026.11.1); project facts from IAEA PRIS, World Nuclear Association country profiles and national audit reports"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "Cost fit n=9; duration fit n=9. Watts Bar 1 is displayed but excluded from both fits: its cost basis is mostly 1970s-80s and its 22.9-year suspended construction is not representative of a modern build. Quality C and under-construction rows are excluded. Western-OECD subgroup: n=5, median EUR 6,898/kW (2026), sigma_log 0.416; it is a small sample and is reported descriptively in data/fits.json. The pooled median is used in the preset."
+    capacity_mwe:
+      unit: "MW"
+      tag: A
+      status: sourced
+      source: "Analyst selection of an EPR/AP1000/APR1400-class unit; 1,650 MWe is the nominal EPR net rating used in NEA/IEA (2020) and by EDF"
+      source_date: 2026-11-26
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Design choice, not a measurement. The user can override capacity and number of units in the dashboard."
+      distribution: fixed
+      value: 1650
+    units:
+      unit: "count"
+      tag: A
+      status: sourced
+      source: "Single-unit preset; the model multiplies capacity_mwe by units"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "Single-unit preset for transparency. A two-unit Italian plant can be represented by overriding units to 2."
+      distribution: fixed
+      value: 1
+    lifetime_years:
+      unit: "years"
+      tag: R
+      status: sourced
+      source: "NEA/IEA Projected Costs of Generating Electricity 2020, 60-year nuclear operating life assumption"
+      source_date: 2020-12-09
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Design life; Italian licence extensions would be site- and regulator-specific."
+      distribution: fixed
+      value: 60
+    overnight_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: R
+      status: sourced
+      source: "Own lognormal reference-class fit of data/projects.csv; see data/fits.json"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "Fitted median EUR 4,525/kW, sigma_log 0.624, n=9, P10-P90 EUR 2,033-10,070/kW. Measured project outturns normalised to constant 2026 EUR and overnight-equivalent (reported or modelled IDC removed). The western-OECD subgroup median is EUR 6,898/kW (n=5); an Italian FOAK programme should expect the upper half of the distribution. This replaces the former 8,000 EUR/kW development placeholder. Tag R: the distribution is a reference-class fit, not a direct measurement."
+      sample_size: 9
+      distribution: lognormal
+      median: 4524.5
+      sigma_log: 0.624
+      min_value: 1500
+      max_value: 25000
+    build_time_years:
+      unit: "years"
+      tag: R
+      status: sourced
+      source: "Own lognormal reference-class fit of data/projects.csv; duration measured from effective construction start to project completion"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "Fitted median 12.62 years, sigma_log 0.280, n=9, P10-P90 8.8-18.1 years. Includes Flamanville, Olkiluoto, Vogtle and Mochovce outturns; western-OECD subgroup median 13.98 years. This replaces the former 9-year development placeholder. Tag R: the distribution is a reference-class fit, not a direct measurement."
+      sample_size: 9
+      distribution: lognormal
+      median: 12.624
+      sigma_log: 0.28
+      min_value: 4
+      max_value: 30
+    licensing_time_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a new Italian licensing framework, informed by the 2026 Italian enabling law and WNA Italy country profile"
+      source_date: 2026-05-18
+      url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy"
+      notes: "Italy has no operating new-build licensing pathway. Triangular 3-5-8 years covers a new safety authority, EIA and local consent. Not a measured value."
+      distribution: triangular
+      low: 3
+      mode: 5
+      high: 8
+    development_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: owner's development, permitting, environmental studies and pre-construction costs at about 3% of fitted overnight cost"
+      source_date: 2026-11-26
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Not a project disclosure. NEA/IEA owner's cost definitions include development and owner's costs but do not give an Italy-specific figure."
+      distribution: fixed
+      value: 150
+    capacity_factor:
+      unit: "fraction"
+      tag: R
+      status: sourced
+      source: "World Nuclear Association World Nuclear Performance Report 2025: global average capacity factor 83% in 2024 (410 reactors), based on IAEA PRIS"
+      source_date: 2025-09-01
+      url: "https://world-nuclear.org/our-association/publications/global-trends-reports/world-nuclear-performance-report"
+      notes: "Lognormal median 0.84, sigma_log 0.06, just above the 2023-24 global fleet average of 81.5-83%; US and Finnish fleets run above 90%, while some ageing fleets run below 70%. This replaces the former fixed 0.85 development placeholder with a sourced fleet distribution."
+      sample_size: 410
+      distribution: lognormal
+      median: 0.84
+      sigma_log: 0.06
+      min_value: 0.55
+      max_value: 0.96
+    ramp_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for commissioning and power ascension"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "Time from first criticality to stable full-power operation; three years is conservative for a large LWR."
+      distribution: fixed
+      value: 3
+    ramp_start_fraction:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for the output available at the start of the ramp period"
+      source_date: 2026-11-26
+      url: "https://pris.iaea.org/PRIS/home.aspx"
+      notes: "60% of nominal output at the start of the ramp; ramps linearly to 100%."
+      distribution: fixed
+      value: 0.6
+    fixed_om_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: R
+      status: sourced
+      source: "Lazard LCOE+ June 2025 nuclear fixed O&M range USD 131.50-152.75/kW-yr; NEA/IEA 2020 lower-bound O&M assumptions"
+      source_date: 2025-06-01
+      url: "https://www.lazard.com/media/uounhon4/lazards-lcoeplus-june-2025.pdf"
+      notes: "Lognormal median EUR 110/kW-yr, sigma_log 0.25. The range reflects US utility experience (higher) and NEA/IEA harmonised assumptions (lower)."
+      distribution: lognormal
+      median: 110
+      sigma_log: 0.25
+      min_value: 45
+      max_value: 240
+    variable_om_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: R
+      status: sourced
+      source: "Lazard LCOE+ June 2025 nuclear variable O&M USD 3.05-3.55/MWh"
+      source_date: 2025-06-01
+      url: "https://www.lazard.com/media/uounhon4/lazards-lcoeplus-june-2025.pdf"
+      notes: "Converted to EUR at 2025 ECB rate and rounded; lognormal median EUR 3.5/MWh."
+      distribution: lognormal
+      median: 3.5
+      sigma_log: 0.2
+      min_value: 1
+      max_value: 10
+    fuel_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: R
+      status: sourced
+      source: "NEA/IEA Projected Costs of Generating Electricity 2020 nuclear fuel-cycle assumptions, cross-checked with Lazard 2025 (about USD 9/MWh)"
+      source_date: 2020-12-09
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Front-end fuel cycle plus waste fund contribution, levelised per MWh. Lognormal median EUR 8/MWh."
+      distribution: lognormal
+      median: 8
+      sigma_log: 0.2
+      min_value: 3
+      max_value: 20
+    decommissioning_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: R
+      status: sourced
+      source: "NEA Costs of Decommissioning Nuclear Power Plants (2016): PWR average about USD 460/kW in 2013 USD, range USD 300-700/kW"
+      source_date: 2016-06-01
+      url: "https://www.oecd-nea.org/ndd/pubs/2016/7201-costs-decom-npp.pdf"
+      notes: "Escalated to 2026 EUR and rounded. Lognormal median EUR 500/kW, sigma_log 0.30; undiscounted unit cost, recovered through a waste/decommissioning fund."
+      distribution: lognormal
+      median: 500
+      sigma_log: 0.3
+      min_value: 250
+      max_value: 1200
+    spend_profile:
+      unit: "share of construction cost"
+      fractions: [0.02, 0.04, 0.07, 0.10, 0.13, 0.15, 0.15, 0.13, 0.10, 0.07, 0.04]
+      tag: A
+      status: sourced
+      source: "Stylised S-curve for a 10-12 year large-LWR build, informed by NEA/IEA construction-cost profiles and the reference-class schedule distribution"
+      source_date: 2026-11-26
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Eleven annual shares summing to 1. Peak spend in years 5-7. This is an analyst-shaped profile, not a project-specific cash-flow disclosure; it is tagged A."
+    siting_cost_multiplier:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for Italian coastal or river sites with seismic design, cooling works and grid connection; informed by INGV and ISPRA national screening data"
+      source_date: 2026-11-26
+      url: "https://www.isprambiente.gov.it/it"
+      notes: "Lognormal median 1.15, sigma_log 0.08, bounded 1.0-1.6. Not site-specific engineering; applies a screening premium for Italian siting conditions."
+      distribution: lognormal
+      median: 1.15
+      sigma_log: 0.08
+      min_value: 1.0
+      max_value: 1.6
+    warnings:
+      - en: "The pooled reference class mixes European/US first-of-a-kind builds, Korean export builds and an Indian state build. Its median (EUR 4,525/kW) is lower than the western-OECD subgroup median (EUR 6,898/kW, n=5). An Italian first-of-a-kind programme should be planned in the upper half of the distribution."
+        it: "La classe di riferimento aggregata mescola costruzioni first-of-a-kind europee/statunitensi, export coreano e una costruzione statale indiana. La mediana (4.525 EUR/kW) è inferiore a quella del sottoinsieme occidentale (6.898 EUR/kW, n=5). Un programma first-of-a-kind italiano dovrebbe essere pianificato nella metà superiore della distribuzione."
+      - en: "Costs including interest during construction were converted to an overnight-equivalent with a modelled 5% real linear-spend factor; this is an analyst assumption of roughly +/-10-15% on affected rows."
+        it: "I costi comprensivi di interessi intercalari sono stati convertiti in un equivalente overnight con un fattore modellato del 5% reale su profilo di spesa lineare; è un'ipotesi dell'analista con un'incertezza di circa +/-10-15% sulle righe interessate."
+      - en: "The build-time median is 12.6 years (P10-P90 8.8-18.1 years). Schedule risk, not overnight cost alone, dominates the LCOE distribution."
+        it: "La mediana della durata di costruzione è 12,6 anni (P10-P90 8,8-18,1 anni). Il rischio di schedule, non solo il costo overnight, domina la distribuzione del LCOE."
+      - en: "No completed Italian nuclear project exists. Licensing, development cost and siting multiplier are analyst assumptions tagged A, not measured values."
+        it: "Non esiste alcun progetto nucleare italiano completato. Licenza, costi di sviluppo e moltiplicatore di sito sono ipotesi dell'analista con tag A, non valori misurati."
+
+  - id: lwr_smr
+    name:
+      en: "Light-water small modular reactor (Rolls-Royce SMR class)"
+      it: "Small modular reactor ad acqua leggera (classe Rolls-Royce SMR)"
+    short_name:
+      en: "LWR SMR"
+      it: "SMR LWR"
+    description:
+      en: "Single 470 MWe light-water SMR. Costs and schedule are vendor/UK programme targets because no unit of this class has completed construction; the distribution is deliberately wide."
+      it: "Singolo SMR ad acqua leggera da 470 MWe. Costi e tempi sono obiettivi del fornitore e del programma britannico perché nessuna unità di questa classe è stata completata; la distribuzione è volutamente ampia."
+    reference_class:
+      key: lwr_smr_precommercial
+      name:
+        en: "Light-water SMR, pre-commercial"
+        it: "SMR ad acqua leggera, pre-commerciale"
+      sample_size: 0
+      source: "Rolls-Royce SMR / UK programme public cost and schedule statements; no completed reference unit"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "No completed unit exists, so no empirical fit is possible. The preset is a transparent pre-commercial estimate tagged A, not a measured reference class."
+    capacity_mwe:
+      unit: "MW"
+      tag: R
+      status: sourced
+      source: "Rolls-Royce SMR nominal net output of 470 MWe"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Vendor design rating."
+      distribution: fixed
+      value: 470
+    units:
+      unit: "count"
+      tag: A
+      status: sourced
+      source: "Single-unit preset"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Fleet configurations can be represented by overriding units."
+      distribution: fixed
+      value: 1
+    lifetime_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Vendor design life of 60 years for the Rolls-Royce SMR"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Vendor target, not an operating record."
+      distribution: fixed
+      value: 60
+    overnight_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Rolls-Royce SMR public estimates of GBP 2-3bn per 470 MWe unit (2024-2026), converted at the 2025 ECB rate"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Lognormal median EUR 6,200/kW, sigma_log 0.30, roughly the midpoint of GBP 2-3bn per unit. Vendor target cost, not a completed outturn. Replaces the 9,000 EUR/kW / 0.40 development placeholder."
+      distribution: lognormal
+      median: 6200
+      sigma_log: 0.3
+      min_value: 3500
+      max_value: 14000
+    build_time_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Rolls-Royce SMR target of about four years on-site plus commissioning and site preparation"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Lognormal median 5.0 years, sigma_log 0.25. Vendor target; no completed unit."
+      distribution: lognormal
+      median: 5.0
+      sigma_log: 0.25
+      min_value: 3
+      max_value: 10
+    licensing_time_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for generic design assessment plus Italian site licensing"
+      source_date: 2026-11-26
+      url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy"
+      notes: "Triangular 3-4-6 years. No Italian SMR licensing pathway exists yet."
+      distribution: triangular
+      low: 3
+      mode: 4
+      high: 6
+    development_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Analyst assumption at about 4% of SMR overnight cost"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Higher per kW than a large LWR because development and licensing costs are spread over fewer MW."
+      distribution: fixed
+      value: 250
+    capacity_factor:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: same fleet-level availability as a large LWR, with no SMR operating record"
+      source_date: 2025-09-01
+      url: "https://world-nuclear.org/our-association/publications/global-trends-reports/world-nuclear-performance-report"
+      notes: "Lognormal median 0.84, sigma_log 0.06, anchored on the 83% global large-LWR fleet average. Not measured for SMRs."
+      distribution: lognormal
+      median: 0.84
+      sigma_log: 0.06
+      min_value: 0.55
+      max_value: 0.96
+    ramp_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for factory-built SMR commissioning"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Two-year ramp."
+      distribution: fixed
+      value: 2
+    ramp_start_fraction:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "60% output at the start of the ramp."
+      distribution: fixed
+      value: 0.6
+    fixed_om_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: A
+      status: sourced
+      source: "Analyst assumption informed by NEA SMR Dashboard and vendor operating-cost claims; diseconomies of scale relative to a large LWR"
+      source_date: 2025-07-01
+      url: "https://www.oecd-nea.org/upload/docs/application/pdf/2025-07/web_-_smr_dashboard_-_third_edition.pdf"
+      notes: "Lognormal median EUR 130/kW-yr, sigma_log 0.25. No operating SMR fleet data."
+      distribution: lognormal
+      median: 130
+      sigma_log: 0.25
+      min_value: 60
+      max_value: 300
+    variable_om_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: A
+      status: sourced
+      source: "Analyst assumption, slightly above large-LWR variable O&M"
+      source_date: 2026-11-26
+      url: "https://www.oecd-nea.org/upload/docs/application/pdf/2025-07/web_-_smr_dashboard_-_third_edition.pdf"
+      notes: "Lognormal median EUR 4/MWh."
+      distribution: lognormal
+      median: 4.0
+      sigma_log: 0.2
+      min_value: 1
+      max_value: 12
+    fuel_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: A
+      status: sourced
+      source: "Analyst assumption based on large-LWR fuel-cycle costs; SMR fuel may carry a premium"
+      source_date: 2020-12-09
+      url: "https://www.oecd-nea.org/jcms/pl_51110/projected-costs-of-generating-electricity-2020-edition"
+      notes: "Lognormal median EUR 9/MWh."
+      distribution: lognormal
+      median: 9.0
+      sigma_log: 0.2
+      min_value: 3
+      max_value: 22
+    decommissioning_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Analyst assumption; NEA PWR decommissioning range applied with no scale credit"
+      source_date: 2016-06-01
+      url: "https://www.oecd-nea.org/ndd/pubs/2016/7201-costs-decom-npp.pdf"
+      notes: "Lognormal median EUR 500/kW, sigma_log 0.30."
+      distribution: lognormal
+      median: 500
+      sigma_log: 0.3
+      min_value: 250
+      max_value: 1200
+    spend_profile:
+      unit: "share of construction cost"
+      fractions: [0.05, 0.12, 0.20, 0.25, 0.22, 0.16]
+      tag: A
+      status: sourced
+      source: "Stylised six-year S-curve for a factory-built SMR, informed by vendor schedule claims"
+      source_date: 2026-11-26
+      url: "https://www.rolls-royce-smr.com/"
+      notes: "Six annual shares summing to 1. Analyst-shaped, not a project cash-flow disclosure."
+    siting_cost_multiplier:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: somewhat lower site-specific civil works than a large LWR, but Italian seismic and cooling requirements still apply"
+      source_date: 2026-11-26
+      url: "https://www.isprambiente.gov.it/it"
+      notes: "Lognormal median 1.10, sigma_log 0.06, bounded 1.0-1.5."
+      distribution: lognormal
+      median: 1.10
+      sigma_log: 0.06
+      min_value: 1.0
+      max_value: 1.5
+    warnings:
+      - en: "No light-water SMR of this class has completed construction. The cost and schedule are vendor/programme targets, not measured outturns; first-of-a-kind costs could be roughly double the central value."
+        it: "Nessuno SMR ad acqua leggera di questa classe ha completato la costruzione. Costi e tempi sono obiettivi del fornitore/programma, non risultati misurati; i costi first-of-a-kind potrebbero essere circa il doppio del valore centrale."
+      - en: "The cost estimate depends on factory production at scale, which is unproven. A single-unit order would not capture the assumed learning."
+        it: "La stima dipende dalla produzione in fabbrica su scala, non ancora dimostrata. Un ordine di una singola unità non catturerebbe l'apprendimento ipotizzato."
+      - en: "Licensing and development cost are analyst assumptions; Italy has no SMR licensing pathway."
+        it: "Licenza e costi di sviluppo sono ipotesi dell'analista; l'Italia non ha un percorso di licenza per gli SMR."
+
+  - id: advanced_smr
+    name:
+      en: "Advanced small modular reactor (BWRX-300 / Gen IV class)"
+      it: "Small modular reactor avanzato (classe BWRX-300 / Gen IV)"
+    short_name:
+      en: "Advanced SMR"
+      it: "SMR avanzato"
+    description:
+      en: "Single 300 MWe advanced SMR. Cost is anchored on first-of-a-kind budgets at Darlington and Clinch River, which are far above vendor nth-of-a-kind targets; the distribution spans both."
+      it: "Singolo SMR avanzato da 300 MWe. Il costo è ancorato ai budget first-of-a-kind di Darlington e Clinch River, molto superiori agli obiettivi del fornitore per l'ennesima unità; la distribuzione copre entrambi."
+    reference_class:
+      key: advanced_smr_precommercial
+      name:
+        en: "Advanced SMR, pre-commercial"
+        it: "SMR avanzato, pre-commerciale"
+      sample_size: 0
+      source: "OPG Darlington BWRX-300 first-of-a-kind budget (2026) and TVA Clinch River estimate; vendor NOAK targets; no completed reference unit"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "No completed unit exists, so no empirical fit is possible. The preset is a transparent pre-commercial estimate tagged A, not a measured reference class."
+    capacity_mwe:
+      unit: "MW"
+      tag: R
+      status: sourced
+      source: "BWRX-300 nominal net output of 300 MWe"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Vendor design rating."
+      distribution: fixed
+      value: 300
+    units:
+      unit: "count"
+      tag: A
+      status: sourced
+      source: "Single-unit preset"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Fleet configurations can be represented by overriding units."
+      distribution: fixed
+      value: 1
+    lifetime_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Vendor design life of 60 years for the BWRX-300"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Vendor target, not an operating record."
+      distribution: fixed
+      value: 60
+    overnight_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "OPG Darlington first BWRX-300 budget of CAD 7.7bn for 300 MWe (2026) and TVA Clinch River estimate of about USD 5.3bn for 300 MWe; vendor NOAK target far lower"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Lognormal median EUR 10,500/kW, sigma_log 0.45, between the Darlington and TVA first-of-a-kind estimates after removing shared infrastructure and financing. Vendor nth-of-a-kind claims of USD 2,250-3,000/kW are not used as the central value. Replaces the 10,000 EUR/kW / 0.50 development placeholder with sourced first-of-a-kind evidence and a wider, explicit range."
+      distribution: lognormal
+      median: 10500
+      sigma_log: 0.45
+      min_value: 3000
+      max_value: 30000
+    build_time_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Darlington BWRX-300 first-of-a-kind schedule (site work 2022, commercial operation target 2030, now delayed) and vendor claims"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Lognormal median 7.0 years, sigma_log 0.30, from site work to commercial operation. First-of-a-kind design and supply-chain risk."
+      distribution: lognormal
+      median: 7.0
+      sigma_log: 0.3
+      min_value: 4
+      max_value: 15
+    licensing_time_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a pre-commercial design in a new Italian regulatory framework"
+      source_date: 2026-11-26
+      url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy"
+      notes: "Triangular 4-5-8 years. Design certification and site licensing are both required."
+      distribution: triangular
+      low: 4
+      mode: 5
+      high: 8
+    development_cost_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Analyst assumption at about 3% of advanced SMR overnight cost"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Development, design certification and owner's costs."
+      distribution: fixed
+      value: 300
+    capacity_factor:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: large-LWR fleet availability applied to an unproven design"
+      source_date: 2025-09-01
+      url: "https://world-nuclear.org/our-association/publications/global-trends-reports/world-nuclear-performance-report"
+      notes: "Lognormal median 0.84, sigma_log 0.07. No advanced SMR operating record."
+      distribution: lognormal
+      median: 0.84
+      sigma_log: 0.07
+      min_value: 0.5
+      max_value: 0.96
+    ramp_years:
+      unit: "years"
+      tag: A
+      status: sourced
+      source: "Analyst assumption"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Two-year ramp."
+      distribution: fixed
+      value: 2
+    ramp_start_fraction:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "60% output at the start of the ramp."
+      distribution: fixed
+      value: 0.6
+    fixed_om_eur_kw_yr:
+      unit: "EUR_2026/kW-yr"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: higher per-kW O&M than a light-water SMR because of smaller unit size and first-of-a-kind support"
+      source_date: 2025-07-01
+      url: "https://www.oecd-nea.org/upload/docs/application/pdf/2025-07/web_-_smr_dashboard_-_third_edition.pdf"
+      notes: "Lognormal median EUR 140/kW-yr, sigma_log 0.25."
+      distribution: lognormal
+      median: 140
+      sigma_log: 0.25
+      min_value: 65
+      max_value: 350
+    variable_om_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: A
+      status: sourced
+      source: "Analyst assumption, above light-water SMR"
+      source_date: 2026-11-10
+      url: "https://www.oecd-nea.org/upload/docs/application/pdf/2025-07/web_-_smr_dashboard_-_third_edition.pdf"
+      notes: "Lognormal median EUR 4.5/MWh."
+      distribution: lognormal
+      median: 4.5
+      sigma_log: 0.2
+      min_value: 1
+      max_value: 14
+    fuel_eur_mwh:
+      unit: "EUR_2026/MWh"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for advanced fuel and first-of-a-kind fuel supply"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Lognormal median EUR 9.5/MWh."
+      distribution: lognormal
+      median: 9.5
+      sigma_log: 0.2
+      min_value: 3
+      max_value: 25
+    decommissioning_eur_kw:
+      unit: "EUR_2026/kW"
+      tag: A
+      status: sourced
+      source: "Analyst assumption; NEA PWR decommissioning range applied with a small-unit premium"
+      source_date: 2016-06-01
+      url: "https://www.oecd-nea.org/ndd/pubs/2016/7201-costs-decom-npp.pdf"
+      notes: "Lognormal median EUR 550/kW, sigma_log 0.30."
+      distribution: lognormal
+      median: 550
+      sigma_log: 0.3
+      min_value: 250
+      max_value: 1400
+    spend_profile:
+      unit: "share of construction cost"
+      fractions: [0.03, 0.08, 0.14, 0.20, 0.22, 0.20, 0.13]
+      tag: A
+      status: sourced
+      source: "Stylised seven-year S-curve for a first-of-a-kind advanced SMR"
+      source_date: 2026-11-10
+      url: "https://wnn.world-nuclear.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+      notes: "Seven annual shares summing to 1. Analyst-shaped, not a project cash-flow disclosure."
+    siting_cost_multiplier:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: similar site-specific civil works to a light-water SMR"
+      source_date: 2026-11-26
+      url: "https://www.isprambiente.gov.it/it"
+      notes: "Lognormal median 1.10, sigma_log 0.06, bounded 1.0-1.5."
+      distribution: lognormal
+      median: 1.10
+      sigma_log: 0.06
+      min_value: 1.0
+      max_value: 1.5
+    warnings:
+      - en: "This class is pre-commercial. First-of-a-kind budgets at Darlington and Clinch River imply roughly USD 12,000-18,000/kW including shared infrastructure and financing; vendor nth-of-a-kind claims are much lower and unproven."
+        it: "Questa classe è pre-commerciale. I budget first-of-a-kind di Darlington e Clinch River implicano circa 12.000-18.000 USD/kW incluse infrastrutture condivise e finanziamento; le dichiarazioni del fornitore per l'ennesima unità sono molto inferiori e non dimostrate."
+      - en: "The central EUR 10,500/kW is an analyst synthesis of public first-of-a-kind estimates, not a measured outturn. The P90 exceeds EUR 20,000/kW."
+        it: "Il valore centrale di 10.500 EUR/kW è una sintesi dell'analista di stime pubbliche first-of-a-kind, non un risultato misurato. Il P90 supera 20.000 EUR/kW."
+      - en: "Fuel supply, licensing and decommissioning are particularly uncertain for advanced designs."
+        it: "Approvvigionamento del combustibile, licenza e decommissioning sono particolarmente incerti per i design avanzati."
+
+financings:
+  - id: merchant
+    name:
+      en: "Merchant / project finance"
+      it: "Merchant / project finance"
+    description:
+      en: "Private developer with 55% debt, market-price revenue and no state-backed contract. Costs of capital are real (constant 2026 EUR) and include an Italian country risk premium."
+      it: "Sviluppatore privato con 55% di debito, ricavi a prezzo di mercato e nessun contratto garantito dallo Stato. I costi del capitale sono reali (EUR 2026 costanti) e includono un premio per il rischio Italia."
+    debt_share:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption for a merchant nuclear project; 55% gearing is within the range used for European infrastructure but above typical merchant power"
+      source_date: 2026-11-26
+      url: "https://www.bancaditalia.it/"
+      notes: "Real (constant 2026 EUR) financing assumption, not a market quote."
+      distribution: fixed
+      value: 0.55
+    cost_debt:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: Italian 10-year BTP yield around 4.3-4.5% nominal in late 2026 plus a project margin, expressed as a real rate"
+      source_date: 2026-11-26
+      url: "https://www.bancaditalia.it/"
+      notes: "4.5% real pre-tax cost of debt. The real/nominal conversion is approximate given the 2026 energy-driven inflation spike; sensitivity is available in the dashboard."
+      distribution: fixed
+      value: 0.045
+    cost_equity:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: real cost of equity from a risk-free rate plus a 5-6% equity risk premium and nuclear execution risk"
+      source_date: 2026-11-26
+      url: "https://pages.stern.nyu.edu/~adamodar/"
+      notes: "9.0% real. Tag A; not a surveyed investor return."
+      distribution: fixed
+      value: 0.09
+    tax_rate:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "v1 model convention: pre-tax screening, tax rate set to zero; the statutory Italian IRES rate is 24% but is retained only for a future v2"
+      source_date: 2026-11-26
+      url: "https://www.mef.gov.it/"
+      notes: "v1 pre-tax screening; field retained for v2. The engine applies debt_share*cost_debt*(1-tax_rate) + (1-debt_share)*cost_equity, so a zero rate is required to report pre-tax WACC."
+      distribution: fixed
+      value: 0.0
+
+  - id: supported
+    name:
+      en: "State-supported / regulated-asset-base financing"
+      it: "Finanziamento pubblico / regulated asset base"
+    description:
+      en: "State-backed or regulated-asset-base structure with 75% debt and a lower cost of capital, analogous to UK RAB/CFD support. Costs of capital are real (constant 2026 EUR)."
+      it: "Struttura garantita dallo Stato o regulated asset base con 75% di debito e costo del capitale inferiore, analoga al supporto RAB/CFD britannico. I costi del capitale sono reali (EUR 2026 costanti)."
+    debt_share:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: 75% debt for a supported infrastructure structure"
+      source_date: 2026-11-26
+      url: "https://www.bancaditalia.it/"
+      notes: "Real financing assumption."
+      distribution: fixed
+      value: 0.75
+    cost_debt:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: state-backed debt priced below merchant project finance"
+      source_date: 2026-11-26
+      url: "https://www.bancaditalia.it/"
+      notes: "4.0% real pre-tax. Tag A."
+      distribution: fixed
+      value: 0.04
+    cost_equity:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "Analyst assumption: lower required equity return under a regulated/supported structure"
+      source_date: 2026-11-26
+      url: "https://pages.stern.nyu.edu/~adamodar/"
+      notes: "8.0% real. Tag A."
+      distribution: fixed
+      value: 0.08
+    tax_rate:
+      unit: "fraction"
+      tag: A
+      status: sourced
+      source: "v1 model convention: pre-tax screening, tax rate set to zero; the statutory Italian IRES rate is 24% but is retained only for a future v2"
+      source_date: 2026-11-26
+      url: "https://www.mef.gov.it/"
+      notes: "v1 pre-tax screening; field retained for v2. The engine applies debt_share*cost_debt*(1-tax_rate) + (1-debt_share)*cost_equity, so a zero rate is required to report pre-tax WACC."
+      distribution: fixed
+      value: 0.0
+
+simulation:
+  rho_cost_build:
+    unit: "fraction"
+    tag: A
+    status: sourced
+    source: "Analyst assumption: positive cost-schedule correlation in large projects, consistent with reference-class evidence on megaproject overruns"
+    source_date: 2014-08-01
+    url: "https://arxiv.org/abs/1408.0988"
+    notes: "0.45 rank correlation. Not estimated from this small sample."
+    distribution: fixed
+    value: 0.45
+  rho_licensing_build:
+    unit: "fraction"
+    tag: A
+    status: sourced
+    source: "Analyst assumption: licensing delay and construction delay are positively correlated"
+    source_date: 2026-11-26
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy"
+    notes: "0.30 rank correlation."
+    distribution: fixed
+    value: 0.3
+  rho_cost_licensing:
+    unit: "fraction"
+    tag: A
+    status: sourced
+    source: "Analyst assumption: licensing delay and cost overrun are positively correlated"
+    source_date: 2026-11-26
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy"
+    notes: "0.20 rank correlation."
+    distribution: fixed
+    value: 0.2
+  default_seed: 42
+  default_samples: 10000
+  fast_samples: 5000
+  high_precision_samples: 50000
+  default_target_price_eur_mwh:
+    unit: "EUR_2026/MWh"
+    tag: A
+    status: sourced
+    source: "Analyst target price: central long-run wholesale price scenario, rounded"
+    source_date: 2026-11-26
+    url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+    notes: "EUR 90/MWh, constant 2026 EUR. The 2025 PUN averaged EUR 115.94/MWh and 2026 has been higher; the target is a long-run central value, not a forecast."
+    distribution: fixed
+    value: 90
+  sobol_base_samples: 128
+  confidence_threshold_a_share: 0.5
+
+alternative:
+  label:
+    en: "CCGT with firming"
+    it: "CCGT con firming"
+  lcoe_eur_mwh:
+    unit: "EUR_2026/MWh"
+    tag: A
+    status: sourced
+    source: "Analyst assumption: Italian gas-fired CCGT LCOE in the 90-110 EUR/MWh range at 2026 fuel and carbon prices"
+    source_date: 2026-11-26
+    url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+    notes: "EUR 95/MWh. Tag A; not a plant-specific dispatch model."
+    distribution: fixed
+    value: 95
+  firming_adder_eur_mwh:
+    unit: "EUR_2026/MWh"
+    tag: A
+    status: sourced
+    source: "Analyst assumption for integrating variable renewables: storage, backup capacity and curtailment"
+    source_date: 2026-11-26
+    url: "https://www.arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+    notes: "EUR 25/MWh. Terna has cited photovoltaic integration costs of about EUR 20/MWh in the 2030 PNIEC scenario; a small system-level margin is added."
+    distribution: fixed
+    value: 25
+  emission_factor_t_per_mwh:
+    unit: "tCO2/MWh"
+    tag: R
+    status: sourced
+    source: "ISPRA/EMIS emission factor for natural gas combined-cycle generation, about 0.35 tCO2/MWh"
+    source_date: 2025-01-01
+    url: "https://www.isprambiente.gov.it/it"
+    notes: "Combustion-only direct emissions; lifecycle methane is not included."
+    distribution: fixed
+    value: 0.35
+  nuclear_emission_factor_t_per_mwh:
+    unit: "tCO2/MWh"
+    tag: R
+    status: sourced
+    source: "IPCC AR6 lifecycle median for nuclear power, about 12 gCO2e/kWh"
+    source_date: 2023-03-20
+    url: "https://www.ipcc.ch/report/ar6/syr/"
+    notes: "0.012 tCO2e/MWh lifecycle median. Used only for the abatement-cost comparison."
+    distribution: fixed
+    value: 0.012
+  note:
+    en: "The alternative is a screening comparator, not a full system-adequacy model. It combines a CCGT LCOE with a firming adder and does not model hourly dispatch, grid constraints or the full cost of a renewable portfolio."
+    it: "L'alternativa è un comparatore di screening, non un modello completo di adeguatezza del sistema. Combina un LCOE CCGT con un costo di firming e non modella il dispatch orario, i vincoli di rete o il costo completo di un portafoglio rinnovabile."

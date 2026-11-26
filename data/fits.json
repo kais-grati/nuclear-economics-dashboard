@@ -1,0 +1,295 @@
+{
+  "data_version": "2026.11.1",
+  "released": "2026-11-26",
+  "price_year": 2026,
+  "currency": "EUR",
+  "generated_by": "scripts/fit_reference_class.py",
+  "method": {
+    "distribution": "lognormal",
+    "cost_metric": "normalized_cost_2026EUR_per_kW",
+    "duration_metric": "actual_duration_years (construction start to project completion milestone)",
+    "estimator": "mean and sample standard deviation (ddof=1) of natural logarithms",
+    "median": "exp(mean(log x))",
+    "central_interval": "p10/p90 from lognormal quantiles",
+    "fit_rule": "fit_eligible=True and quality_flag in {A,B}; duration uses duration_fit_eligible",
+    "small_sample_threshold": 8,
+    "idc_treatment": "reported IDC subtracted where disclosed; otherwise 1 + 0.05*min(T,20)/2 modelled factor for total-including-IDC costs"
+  },
+  "reference_classes": [
+    {
+      "key": "large_lwr_completed",
+      "name": {
+        "en": "Completed large LWR projects",
+        "it": "Progetti LWR di grande taglia completati"
+      },
+      "sample_size": 9,
+      "duration_sample_size": 9,
+      "source": "Own reference-class fit of data/projects.csv; project facts from IAEA PRIS/WNA and national audits",
+      "source_date": "2026-11-26",
+      "url": "https://pris.iaea.org/PRIS/home.aspx",
+      "notes": "Pooled completed large LWR projects with A/B quality cost data. Under-construction and quality C rows excluded.",
+      "cost": {
+        "n": 9,
+        "median": 4524.508,
+        "sigma_log": 0.624254,
+        "mu_log": 8.417264,
+        "p10": 2032.963,
+        "p90": 10069.621,
+        "small_sample": false,
+        "insufficient_data": false
+      },
+      "duration": {
+        "n": 9,
+        "median": 12.624,
+        "sigma_log": 0.279566,
+        "mu_log": 2.535627,
+        "p10": 8.823,
+        "p90": 18.064,
+        "small_sample": false,
+        "insufficient_data": false
+      },
+      "leave_one_out": {
+        "cost": {
+          "n": 9,
+          "available": true,
+          "median_range": [
+            4021.469,
+            5069.314
+          ],
+          "sigma_range": [
+            0.549984,
+            0.667342
+          ],
+          "max_abs_median_delta": 544.806,
+          "most_influential_index": 8,
+          "rows": [
+            {
+              "dropped_index": 0,
+              "median": 4021.469,
+              "sigma_log": 0.549984,
+              "median_delta": -503.039,
+              "sigma_delta": -0.07427
+            },
+            {
+              "dropped_index": 1,
+              "median": 4093.227,
+              "sigma_log": 0.584933,
+              "median_delta": -431.281,
+              "sigma_delta": -0.039321
+            },
+            {
+              "dropped_index": 2,
+              "median": 4445.433,
+              "sigma_log": 0.664956,
+              "median_delta": -79.075,
+              "sigma_delta": 0.040702
+            },
+            {
+              "dropped_index": 3,
+              "median": 4530.697,
+              "sigma_log": 0.667342,
+              "median_delta": 6.189,
+              "sigma_delta": 0.043088
+            },
+            {
+              "dropped_index": 4,
+              "median": 4488.869,
+              "sigma_log": 0.666874,
+              "median_delta": -35.639,
+              "sigma_delta": 0.04262
+            },
+            {
+              "dropped_index": 5,
+              "median": 4435.038,
+              "sigma_log": 0.664275,
+              "median_delta": -89.47,
+              "sigma_delta": 0.040021
+            },
+            {
+              "dropped_index": 6,
+              "median": 4846.536,
+              "sigma_log": 0.629873,
+              "median_delta": 322.028,
+              "sigma_delta": 0.005619
+            },
+            {
+              "dropped_index": 7,
+              "median": 4900.017,
+              "sigma_log": 0.616425,
+              "median_delta": 375.509,
+              "sigma_delta": -0.007829
+            },
+            {
+              "dropped_index": 8,
+              "median": 5069.314,
+              "sigma_log": 0.558929,
+              "median_delta": 544.806,
+              "sigma_delta": -0.065325
+            }
+          ]
+        },
+        "duration": {
+          "n": 9,
+          "available": true,
+          "median_range": [
+            12.101,
+            13.223
+          ],
+          "sigma_range": [
+            0.259329,
+            0.292765
+          ],
+          "max_abs_median_delta": 0.599,
+          "most_influential_index": 3,
+          "rows": [
+            {
+              "dropped_index": 0,
+              "median": 12.936,
+              "sigma_log": 0.288435,
+              "median_delta": 0.312,
+              "sigma_delta": 0.008869
+            },
+            {
+              "dropped_index": 1,
+              "median": 12.159,
+              "sigma_log": 0.2735,
+              "median_delta": -0.465,
+              "sigma_delta": -0.006066
+            },
+            {
+              "dropped_index": 2,
+              "median": 12.101,
+              "sigma_log": 0.266203,
+              "median_delta": -0.523,
+              "sigma_delta": -0.013363
+            },
+            {
+              "dropped_index": 3,
+              "median": 13.223,
+              "sigma_log": 0.259329,
+              "median_delta": 0.599,
+              "sigma_delta": -0.020237
+            },
+            {
+              "dropped_index": 4,
+              "median": 13.031,
+              "sigma_log": 0.281082,
+              "median_delta": 0.407,
+              "sigma_delta": 0.001516
+            },
+            {
+              "dropped_index": 5,
+              "median": 12.13,
+              "sigma_log": 0.270082,
+              "median_delta": -0.494,
+              "sigma_delta": -0.009484
+            },
+            {
+              "dropped_index": 6,
+              "median": 12.863,
+              "sigma_log": 0.292765,
+              "median_delta": 0.239,
+              "sigma_delta": 0.013199
+            },
+            {
+              "dropped_index": 7,
+              "median": 12.883,
+              "sigma_log": 0.291717,
+              "median_delta": 0.259,
+              "sigma_delta": 0.012151
+            },
+            {
+              "dropped_index": 8,
+              "median": 12.355,
+              "sigma_log": 0.290759,
+              "median_delta": -0.269,
+              "sigma_delta": 0.011193
+            }
+          ]
+        }
+      },
+      "subgroups": {
+        "western_oecd": {
+          "n_cost": 5,
+          "cost": {
+            "n": 5,
+            "median": 6897.694,
+            "sigma_log": 0.415829,
+            "mu_log": 8.838942,
+            "p10": 4048.236,
+            "p90": 11752.821,
+            "small_sample": true,
+            "insufficient_data": false
+          },
+          "n_duration": 5,
+          "duration": {
+            "n": 5,
+            "median": 13.98,
+            "sigma_log": 0.298907,
+            "mu_log": 2.637647,
+            "p10": 9.531,
+            "p90": 20.506,
+            "small_sample": true,
+            "insufficient_data": false
+          },
+          "note": "Subgroup medians are descriptive only; the preset uses the pooled fit."
+        },
+        "export_build": {
+          "n_cost": 4,
+          "cost": {
+            "n": 4,
+            "median": 2670.887,
+            "sigma_log": 0.376608,
+            "mu_log": 7.890166,
+            "p10": 1648.338,
+            "p90": 4327.777,
+            "small_sample": true,
+            "insufficient_data": false
+          },
+          "n_duration": 4,
+          "duration": {
+            "n": 4,
+            "median": 11.113,
+            "sigma_log": 0.224189,
+            "mu_log": 2.408101,
+            "p10": 8.338,
+            "p90": 14.812,
+            "small_sample": true,
+            "insufficient_data": false
+          },
+          "note": "Subgroup medians are descriptive only; the preset uses the pooled fit."
+        }
+      },
+      "sample_ids_cost": [
+        "vogtle-3-4",
+        "flamanville-3",
+        "olkiluoto-3",
+        "barakah-1-4",
+        "watts-bar-2",
+        "mochovce-3-4",
+        "shin-kori-3-4",
+        "shin-hanul-1-2",
+        "kudankulam-1-2"
+      ],
+      "sample_ids_duration": [
+        "vogtle-3-4",
+        "flamanville-3",
+        "olkiluoto-3",
+        "barakah-1-4",
+        "watts-bar-2",
+        "mochovce-3-4",
+        "shin-kori-3-4",
+        "shin-hanul-1-2",
+        "kudankulam-1-2"
+      ],
+      "excluded_ids": [
+        "watts-bar-1"
+      ]
+    }
+  ],
+  "warnings": [
+    "The pooled class mixes European/US first-of-a-kind builds, Korean export builds and an Indian state build. It measures the observed global reference class, not an Italian-specific cost. The western_oecd subgroup median is reported separately.",
+    "Costs quoted including interest during construction were converted to an overnight-equivalent with a modelled 5% real linear-spend IDC factor; rows are flagged by idc_treatment. This introduces an analyst assumption of roughly +/-10-15% on affected rows.",
+    "Quality C rows are displayed in projects.csv but excluded from all fits. Under-construction projects are excluded."
+  ]
+}

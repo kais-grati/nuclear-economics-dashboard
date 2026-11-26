@@ -1,0 +1,45 @@
+{
+  "name": "nuclear-italia-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Conditional techno-economic screening dashboard for nuclear capacity in Italy",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.1.0",
+    "echarts": "6.1.0",
+    "i18next": "27.2.9",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "18.0.3",
+    "zustand": "4.5.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.5.2",
+    "@types/jest-axe": "3.5.9",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "jest-axe": "9.0.0",
+    "jsdom": "25.0.1",
+    "postcss": "8.5.33",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.6.3",
+    "vite": "5.4.21",
+    "vitest": "1.6.1"
+  }
+}

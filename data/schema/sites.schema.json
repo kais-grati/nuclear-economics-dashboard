@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sites.csv row",
+  "description": "Italian candidate region/site screening context. Scores are 0-1, higher is better. Not a project commitment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site_id",
+    "name",
+    "region",
+    "seismic_score",
+    "cooling_score",
+    "grid_score",
+    "population_score",
+    "source",
+    "source_date",
+    "url",
+    "notes",
+    "seismic_source",
+    "seismic_source_date",
+    "seismic_url",
+    "cooling_source",
+    "cooling_source_date",
+    "cooling_url",
+    "grid_source",
+    "grid_source_date",
+    "grid_url",
+    "population_source",
+    "population_source_date",
+    "population_url"
+  ],
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "seismic_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "cooling_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "grid_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "population_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "seismic_source": {
+      "type": "string"
+    },
+    "seismic_source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "seismic_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "cooling_source": {
+      "type": "string"
+    },
+    "cooling_source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cooling_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "grid_source": {
+      "type": "string"
+    },
+    "grid_source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "grid_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "population_source": {
+      "type": "string"
+    },
+    "population_source_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "population_url": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}
