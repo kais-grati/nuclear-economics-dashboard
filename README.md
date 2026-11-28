@@ -52,7 +52,7 @@ cd web && npm ci && cd ..
 cd web && npm run dev
 ```
 
-On this machine, if another process holds 5173, Vite reports the next port. The API
+On this machine if another process holds 5173, Vite reports the next port. The API
 also serves the production build at `http://127.0.0.1:8000` after `npm run build`.
 
 ## Docker
