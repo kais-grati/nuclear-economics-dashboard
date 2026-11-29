@@ -5,7 +5,7 @@ A conditional, uncertainty-first screening tool to evaluate the techno-economic 
 *Assumes unrestricted authorization and political stability. All results are conditional screening estimates (real 2026 EUR), not forecasts.*
 
 ## Purpose & What It Does
-- **Technology Comparison:** Screens large LWR, light-water SMR, and advanced SMR configurations under different financing structures (merchant vs. supported) and 2026–2060 electricity price scenarios.
+- **Technology Comparison:** Screens large LWR, light-water SMR, and advanced SMR configurations under different financing structures (merchant vs. supported) and 2026–2060 electricity price scenarios. 
 - **Uncertainty-First Metrics:** Evaluates LCOE, NPV, IRR, peak funding, downside risk, and abatement costs as probability ranges rather than single headline numbers.
 - **Break-Even & Sensitivity Analysis:** Identifies the exact thresholds (overnight cost, build time, WACC, capacity factor) required for financial viability and highlights which variables drive the most uncertainty.
 - **Transparent Validation:** Includes an unedited historical back-test to openly show model accuracy and data limitations.
